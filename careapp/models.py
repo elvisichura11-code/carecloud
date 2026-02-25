@@ -1,0 +1,37 @@
+from django.db import models
+
+# Create your models here.
+class Patient(models.Model):
+    firstname= models.CharField(max_length=50)
+    lastname= models.CharField(max_length=50)
+    dob= models.DateField()
+    age= models.IntegerField()
+    gender= models.CharField(max_length=20)
+    dateregistered= models.DateTimeField()
+    medicalhistory= models.TextField()
+
+    def __str__(self):
+        return self.firstname + "" +self.lastname
+#create a model for storing doctor information
+#firstname,lastname,phone number,specialization,create at least 5
+class Doctor(models.Model):
+     firstname= models.CharField(max_length=50)
+     lastname= models.CharField(max_length=50)
+     specialization=models.CharField(max_length=50)
+     phone=models.CharField(max_length=20)
+     email=models.EmailField()
+     yearsofexperience=models.IntegerField()
+
+     def __str__(self):
+         return self.firstname + " " +self.lastname
+     
+class MyAppointments(models.Model):
+    name= models.CharField(max_length=200)
+    email= models.EmailField()
+    phone= models.CharField(max_length=20)
+    datetime= models.DateTimeField()
+    department= models.CharField(max_length=10)
+    doctor= models.CharField(max_length=100)
+    message= models.TextField()
+    def __str__(self):
+         return self.name
